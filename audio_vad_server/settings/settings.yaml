@@ -1,0 +1,34 @@
+---
+default:
+  BUS_MESSAGES: &bus_messages
+    InitVAD: convai:ingress:vad:init
+    AudioFrameRaw: convai:ingress:audio:raw-frame:{conversationId}
+    VadScore: convai:egress:vad-score
+    AudioFramePruned: convai:internal:audio:pruned-phrase
+    UserTranscriptClient: convai:egress:user-transcript-client:{conversationId}
+    UserTranscriptAgent: convai:internal:user-transcript-agent
+    AgentResponseClient: convai:egress:agent-response-client:{conversationId}
+    AgentResponseForTTS: convai:internal:agent-response-for-tts
+  WORKERS_POOL: &workers_pool
+    name: workers
+  AUDIO_CONFIG: &audio_config
+    sample_rate: 16000
+    channels: 1
+    sampwidth: 2
+
+development:
+  BUS_MESSAGES: *bus_messages
+  WORKERS_POOL: *workers_pool
+  AUDIO_CONFIG: *audio_config
+
+
+sandbox:
+  BUS_MESSAGES: *bus_messages
+  WORKERS_POOL: *workers_pool
+  AUDIO_CONFIG: *audio_config
+
+prod:
+  BUS_MESSAGES: *bus_messages
+  WORKERS_POOL: *workers_pool
+  AUDIO_CONFIG: *audio_config
+
